@@ -3,591 +3,804 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a1430">
+<meta name="description" content="Хрустальный шар предсказаний на 2027 год: три попытки, 30 пожеланий без повторов, метель внутри шара и перекидной таймер до Нового года.">
 <title>Шар предсказаний 2027</title>
 <style>
-  *{margin:0;padding:0;box-sizing:border-box}
-  html,body{height:100%}
-  body{
-    font-family:"PT Sans",Arial,sans-serif;
-    color:#e9edf9;
-    background:radial-gradient(120% 90% at 70% 0%,#12234d 0%,#0b1738 45%,#070f26 100%);
-    min-height:100dvh;overflow-x:hidden;
-  }
-  #psnow{position:fixed;inset:0;pointer-events:none;z-index:1}
-  /* ---- гирлянды ---- */
-  .garl{position:fixed;top:0;left:0;right:0;height:74px;z-index:2;pointer-events:none}
-  .garl svg{width:100%;height:100%}
-  .bulb{position:absolute;width:9px;height:14px;border-radius:50% 50% 60% 60%;opacity:.85;
-        animation:twk 2.4s ease-in-out infinite}
-  @keyframes twk{0%,100%{opacity:.55;filter:brightness(.7)}50%{opacity:1;filter:brightness(1.5)}}
-  .garl .str{position:absolute;left:-4%;right:-4%;height:2px}
-  .g1{top:2px}.g2{top:30px}
-  /* ---- раскладка ---- */
-  .layout{max-width:1140px;margin:0 auto;padding:clamp(20px,4vw,44px);
-    padding-top:clamp(58px,7vw,80px);
-    display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(22px,4vw,52px);align-items:center}
-  .info h1{font-size:clamp(28px,4.2vw,46px);line-height:1.12;letter-spacing:.5px}
-  .gold{color:#f2c14e}
-  .info p.lead{margin-top:14px;font-size:clamp(16px,1.6vw,19px);line-height:1.55;color:#c8d2ec;max-width:34em}
-  .feat{list-style:none;margin-top:18px;display:grid;gap:11px;max-width:34em}
-  .feat li{display:flex;gap:11px;font-size:clamp(15px,1.5vw,18px);line-height:1.45;color:#dbe3f6}
-  .feat .ic{color:#f2c14e;flex:none}
-  .feat b{color:#fff}
-  /* ---- звёзды попыток ---- */
-  .stars{display:flex;gap:9px;align-items:center;margin-top:22px}
-  .star{font-size:26px;color:#f2c14e;transition:.4s;line-height:1}
-  .star.off{color:#2c3a66;text-shadow:none;transform:scale(.8)}
-  .attLabel{font-size:14px;color:#8fa0c9;margin-left:8px}
-  /* ---- карточка предсказания ---- */
-  .card{margin-top:16px;background:rgba(16,26,54,.72);border:1px solid rgba(242,193,78,.28);
-    border-radius:16px;padding:16px 18px;max-width:34em;
-    opacity:0;transform:translateY(14px);pointer-events:none;transition:.55s;position:relative}
-  .card.show{opacity:1;transform:none}
-  .card .spark{position:absolute;top:12px;right:14px;color:#f2c14e;font-size:20px;animation:twk 3s infinite}
-  .card .meta{font-size:13px;color:#8fa0c9;letter-spacing:.3px}
-  .card h2{font-size:clamp(20px,2vw,25px);color:#f2c14e;margin:7px 0 8px}
-  .card .txt{font-size:clamp(15px,1.5vw,17.5px);line-height:1.5;color:#eef2fd}
-  .card .note{margin-top:10px;font-size:13px;color:#8fa0c9}
-  /* ---- кнопки ---- */
-  .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
-  button,.ghost{font-family:inherit;border:0;cursor:pointer;border-radius:999px;
-    padding:14px 26px;font-size:16px;font-weight:700;transition:.25s}
-  #btnGo{background:linear-gradient(180deg,#ffd97a,#f0b83f);color:#231a05;box-shadow:0 6px 22px rgba(242,193,78,.35)}
-  #btnGo:hover{transform:translateY(-2px);box-shadow:0 9px 26px rgba(242,193,78,.5)}
-  #btnGo:disabled{filter:grayscale(.8) brightness(.7);cursor:default;transform:none;box-shadow:none}
-  #btnShare{background:rgba(255,255,255,.07);color:#e9edf9;border:1px solid rgba(233,237,249,.25)}
-  #btnShare:hover{background:rgba(255,255,255,.14)}
-  .foot{margin-top:20px;font-size:13.5px;color:#7f90bd;max-width:32em;line-height:1.5}
-  #btnReset{background:none;border:0;color:#f2c14e;font-size:13.5px;text-decoration:underline;cursor:pointer;padding:4px 0;font-family:inherit}
-  #btnReset:hover{color:#ffd97a}
-  #toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);opacity:0;
-    background:#22315e;color:#fff;padding:11px 20px;border-radius:12px;font-size:14.5px;
-    transition:.4s;z-index:9;pointer-events:none;box-shadow:0 8px 30px rgba(0,0,0,.5)}
-  #toast.on{opacity:1;transform:translate(-50%,0)}
-  /* ---- таймер ---- */
-  .globeCol{display:flex;flex-direction:column;align-items:center}
-  .timerTitle{font-size:14px;letter-spacing:2.4px;text-transform:uppercase;color:#9fb0d8;margin-bottom:10px}
-  .timerTitle.bright{color:#f2c14e;animation:twk 1.6s infinite}
-  .timer{display:flex;gap:clamp(5px,1.2vw,14px)}
-  .tcard{display:flex;flex-direction:column;align-items:center;gap:6px}
-  .fc{--w:clamp(48px,12.5vw,86px);width:var(--w);height:calc(var(--w)*1.22);position:relative;perspective:520px}
-  .fc .in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.45,.1,.25,1)}
-  .fc.noanim .in{transition:none}
-  .fc .f,.fc .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:11px;
-    display:flex;align-items:center;justify-content:center;
-    font-variant-numeric:tabular-nums;font-weight:700;font-size:clamp(21px,4.6vw,36px);
-    color:#fff;background:linear-gradient(180deg,#243464 0%,#1a2650 52%,#131d3f 100%);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 6px 16px rgba(4,9,24,.55)}
-  .fc .b{transform:rotateX(180deg)}
-  .fc .line{position:absolute;left:3px;right:3px;top:50%;height:2px;margin-top:-1px;
-    background:rgba(3,8,20,.55);z-index:3;border-radius:2px}
-  .fc.flip .in{transform:rotateX(-180deg)}
-  .fc .lbl{font-size:clamp(11px,1.2vw,13.5px);color:#93a3cc;letter-spacing:.6px}
-  /* ---- шар ---- */
-  .ballWrap{margin-top:clamp(4px,1vw,10px)}
-  #ball{width:min(88vw,470px);aspect-ratio:560/700;display:block;cursor:pointer;
-    filter:drop-shadow(0 18px 44px rgba(2,6,18,.6));-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-  .ballHint{font-size:13px;color:#7f90bd;margin-top:2px;text-align:center}
-  /* ---- мобильная версия ---- */
-  @media(max-width:860px){
-    .layout{display:flex;flex-direction:column;align-items:stretch;padding-top:44px;gap:18px}
-    .globeCol{order:-1}
-    .info{text-align:left}
-    .timer{justify-content:center}
-  }
-  @media(max-width:380px){ .fc{--w:19vw} }
-  @media(prefers-reduced-motion:reduce){
-    *{animation-duration:.01s!important;transition-duration:.01s!important}
-  }
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{
+  font-family:"PT Sans",Arial,Helvetica,sans-serif;
+  background:linear-gradient(180deg,#0a1430 0%,#10204a 52%,#0a1430 100%);
+  color:#eaf0ff;overflow-x:hidden;
+}
+#snowCv{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.garland{position:fixed;left:0;width:100%;height:44px;z-index:6;pointer-events:none}
+.bulb{position:absolute;width:9px;height:13px;border-radius:45% 45% 50% 50%;
+  background:currentColor;box-shadow:0 0 9px 2px currentColor;
+  animation:blink 1.7s ease-in-out infinite alternate}
+@keyframes blink{0%,42%{opacity:.3;filter:brightness(.6)}58%,100%{opacity:1;filter:brightness(1.3)}}
+.wrap{position:relative;z-index:2;max-width:1080px;margin:0 auto;
+  padding:78px 22px 56px;display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:start}
+.col-text h1{font-size:clamp(30px,4.6vw,44px);line-height:1.12;margin-bottom:16px}
+.gold{color:#f6c964}
+.lead{font-size:17px;line-height:1.55;color:#d6def2;margin-bottom:20px;max-width:460px}
+.feats{list-style:none;margin-bottom:8px}
+.feats li{display:flex;gap:10px;margin-bottom:12px;font-size:15.5px;line-height:1.45;color:#cfd8ee;max-width:460px}
+.feats .star{color:#f6c964;flex:none}
+.stars-row{font-size:24px;letter-spacing:10px;margin:16px 0 4px}
+.stars-row .st{color:#f6c964;transition:color .4s}
+.stars-row .st.off{color:#39496f}
+.att-label{font-size:14px;color:#8fa3c8;margin-bottom:18px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.btn{border:none;border-radius:26px;padding:13px 22px;font-size:16px;cursor:pointer;
+  font-family:inherit;transition:transform .15s,opacity .3s}
+.btn:active{transform:scale(.96)}
+.btn.gold{background:linear-gradient(180deg,#f7d074,#eaa93e);color:#3a2405;font-weight:700;
+  box-shadow:0 6px 16px rgba(234,169,62,.35)}
+.btn.gold[disabled]{opacity:.4;cursor:default}
+.btn.ghost{background:transparent;border:1px solid rgba(230,220,190,.4);color:#e8ecf6}
+.restart{color:#f6c964;font-size:15px;text-decoration:underline}
+.hidden{display:none!important}
+.foot{font-size:13.5px;color:#8fa3c8;margin-top:14px}
+.tlabel{text-align:center;color:#8fa3c8;letter-spacing:.22em;font-size:12px;text-transform:uppercase;margin-bottom:10px}
+.timer{display:flex;justify-content:center;gap:9px}
+.unit{display:flex;flex-direction:column;align-items:center;gap:6px}
+.card{position:relative;width:clamp(58px,17vw,92px);height:clamp(50px,15vw,82px);border-radius:9px;
+  background:linear-gradient(180deg,#1e3263,#141f44);
+  box-shadow:0 6px 14px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.09);
+  overflow:hidden;perspective:260px}
+.card::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;
+  background:rgba(244,193,92,.5);z-index:4}
+.half{position:absolute;left:0;right:0;height:50%;overflow:hidden}
+.half>span{position:absolute;left:0;width:100%;height:200%;display:flex;align-items:center;
+  justify-content:center;font-weight:700;font-size:clamp(25px,7.6vw,42px);color:#f6d38a;
+  text-shadow:0 2px 3px rgba(0,0,0,.55)}
+.half.topH{top:0}.half.topH>span{top:0}
+.half.botH{bottom:0}.half.botH>span{bottom:0}
+.leaf{z-index:3;visibility:hidden;transform-origin:50% 100%}
+.card.flipping .leaf{visibility:visible;animation:flipLeaf .28s ease-in forwards}
+@keyframes flipLeaf{from{transform:rotateX(0)}to{transform:rotateX(-90deg)}}
+.ulab{font-size:12.5px;color:#8fa3c8}
+.ny-msg{text-align:center;font-size:clamp(18px,3vw,26px);font-weight:700;color:#f6c964;
+  animation:nyblink 1.2s ease-in-out infinite alternate}
+@keyframes nyblink{from{opacity:.65}to{opacity:1}}
+.globe-outer{margin:14px auto 0;width:min(100%,440px);transform-origin:50% 97%;
+  animation:sway 5.6s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-1.05deg)}50%{transform:rotate(1.05deg)}}
+.globe-inner{position:relative}
+#globeCv{display:block;width:100%;height:auto;cursor:pointer}
+.glass-card{position:absolute;left:50%;top:37%;transform:translate(-50%,-50%) scale(.88);
+  width:78%;max-width:330px;padding:13px 16px;border-radius:14px;
+  background:rgba(12,26,58,.55);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);
+  border:1px solid rgba(244,193,92,.65);box-shadow:0 8px 26px rgba(0,0,0,.4);
+  opacity:0;pointer-events:none;transition:opacity .45s,transform .45s;z-index:4}
+.glass-card.visible{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.g-head{font-size:11.5px;color:#b9c4e4;letter-spacing:.05em;margin-bottom:4px}
+.g-title{color:#f6c964;font-weight:700;font-size:clamp(17px,4vw,21px);margin-bottom:5px}
+.g-text{font-size:clamp(13px,3.2vw,14.5px);line-height:1.42;color:#fff;
+  text-shadow:0 1px 3px rgba(0,0,0,.75)}
+.hint{text-align:center;color:#8fa3c8;font-size:14px;margin:10px 0 16px}
+.under-card{background:rgba(16,30,64,.75);border:1px solid rgba(120,150,210,.25);
+  border-radius:14px;padding:16px 18px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.u-head{font-size:13px;color:#8fa3c8;margin-bottom:6px}
+.u-title{color:#f6c964;font-weight:700;font-size:21px;margin-bottom:7px}
+.u-text{font-size:15.5px;line-height:1.5;color:#e6ebf7;margin-bottom:9px}
+.u-foot{font-size:13px;color:#8fa3c8}
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(18px);
+  background:#1e3263;border:1px solid rgba(244,193,92,.55);color:#f6d38a;
+  padding:10px 20px;border-radius:22px;opacity:0;transition:.35s;z-index:60;pointer-events:none;
+  font-size:14.5px;max-width:88vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (max-width:880px){
+  .wrap{grid-template-columns:1fr;padding-top:88px;gap:26px}
+  .col-globe{order:-1}
+  .globe-outer{margin-top:8px}
+  .lead{max-width:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .globe-outer,.bulb,.ny-msg{animation:none}
+}
 </style>
 </head>
-<body data-att="3">
-<canvas id="psnow"></canvas>
-<div class="garl g1" id="g1"></div>
-<div class="garl g2" id="g2"></div>
-<main class="layout">
-  <section class="info">
+<body>
+<canvas id="snowCv"></canvas>
+<div class="garland" id="gar1"></div>
+<div class="garland" id="gar2" style="top:24px"></div>
+
+<div class="wrap">
+  <section class="col-text">
     <h1>Шар предсказаний <span class="gold">2027</span></h1>
     <p class="lead">Внутри этого хрустального шара — маленькая зимняя деревня: избушка с тёплыми окнами, ёлки и снеговик. Потрясите шар — поднимется метель, снег закружится, а когда осядет, шар отдаст вам одно из тридцати пожеланий на 2027 год.</p>
-    <ul class="feat">
-      <li><span class="ic">✦</span><span><b>Три попытки</b> — звёздочки подсказывают, сколько осталось. Перезагрузка страницы их не вернёт.</span></li>
-      <li><span class="ic">✦</span><span><b>30 пожеланий</b> — и ни одно не повторяется, даже если закрыть страницу.</span></li>
-      <li><span class="ic">✦</span><span><b>Перекидные карточки</b> над шаром — до полуночи 1 января осталось ровно столько, сколько на них написано.</span></li>
+    <ul class="feats">
+      <li><span class="star">✦</span><span><b>Три попытки</b> — звёздочки подсказывают, сколько осталось. Перезагрузка страницы их не вернёт.</span></li>
+      <li><span class="star">✦</span><span><b>30 пожеланий</b> — и ни одно не повторяется, даже если закрыть страницу.</span></li>
+      <li><span class="star">✦</span><span><b>Перекидные карточки</b> над шаром отсчитывают время до полуночи 1 января.</span></li>
     </ul>
-    <div class="stars" id="starsRow">
-      <span class="star">✦</span><span class="star">✦</span><span class="star">✦</span>
-      <span class="attLabel" id="attLabel">попыток: 3 из 3</span>
-    </div>
-    <div class="card" id="predCard">
-      <span class="spark">✦</span>
-      <div class="meta" id="predMeta"></div>
-      <h2 id="predTitle"></h2>
-      <div class="txt" id="predText"></div>
-      <div class="note">Загадывайте от сердца — шар любит искренних.</div>
-    </div>
+    <div class="stars-row" id="starsRow"></div>
+    <div class="att-label" id="attLabel"></div>
     <div class="btns">
-      <button id="btnGo">Заглянуть в шар</button>
-      <button id="btnShare">✈ Отправить близким</button>
+      <button class="btn gold" id="lookBtn">Заглянуть в шар</button>
+      <button class="btn ghost" id="shareBtn">Отправить близким</button>
     </div>
-    <div class="foot">
-      Звёздочки показывают оставшиеся попытки. Предсказания обязательно сбудутся — так говорит шар.<br>
-      <button id="btnReset" hidden>Начать заново</button>
-    </div>
+    <a href="#" id="restartLink" class="restart hidden">Начать заново</a>
+    <p class="foot">Загадывайте от сердца — шар любит искренних.</p>
   </section>
-  <section class="globeCol">
-    <div class="timerTitle" id="timerNote">До Нового года</div>
+
+  <section class="col-globe">
+    <div class="tlabel">до нового года</div>
     <div class="timer" id="timer">
-      <div class="tcard"><div class="fc" id="fc_d"><div class="in"><div class="f"></div><div class="b"></div><div class="line"></div></div></div><div class="lbl">дней</div></div>
-      <div class="tcard"><div class="fc" id="fc_h"><div class="in"><div class="f"></div><div class="b"></div><div class="line"></div></div></div><div class="lbl">часов</div></div>
-      <div class="tcard"><div class="fc" id="fc_m"><div class="in"><div class="f"></div><div class="b"></div><div class="line"></div></div></div><div class="lbl">минут</div></div>
-      <div class="tcard"><div class="fc" id="fc_s"><div class="in"><div class="f"></div><div class="b"></div><div class="line"></div></div></div><div class="lbl">секунд</div></div>
+      <div class="unit"><div class="card" id="cd">
+        <span class="half topH"><span id="cdT">00</span></span>
+        <span class="half botH"><span id="cdB">00</span></span>
+        <span class="half topH leaf"><span id="cdL">00</span></span>
+      </div><div class="ulab">дней</div></div>
+      <div class="unit"><div class="card" id="ch">
+        <span class="half topH"><span id="chT">00</span></span>
+        <span class="half botH"><span id="chB">00</span></span>
+        <span class="half topH leaf"><span id="chL">00</span></span>
+      </div><div class="ulab">часов</div></div>
+      <div class="unit"><div class="card" id="cm">
+        <span class="half topH"><span id="cmT">00</span></span>
+        <span class="half botH"><span id="cmB">00</span></span>
+        <span class="half topH leaf"><span id="cmL">00</span></span>
+      </div><div class="ulab">минут</div></div>
+      <div class="unit"><div class="card" id="cs">
+        <span class="half topH"><span id="csT">00</span></span>
+        <span class="half botH"><span id="csB">00</span></span>
+        <span class="half topH leaf"><span id="csL">00</span></span>
+      </div><div class="ulab">секунд</div></div>
     </div>
-    <div class="ballWrap"><canvas id="ball"></canvas></div>
-    <div class="ballHint">нажмите на шар — начнётся метель</div>
+    <div id="nyMsg" class="ny-msg hidden">С Новым 2027 годом!</div>
+
+    <div class="globe-outer" id="globeOuter">
+      <div class="globe-inner" id="globeWrap">
+        <canvas id="globeCv"></canvas>
+        <div class="glass-card" id="glassCard">
+          <div class="g-head">Предсказание на 2027 год</div>
+          <div class="g-title" id="gTitle"></div>
+          <div class="g-text" id="gText"></div>
+        </div>
+      </div>
+    </div>
+    <p class="hint" id="hint">нажмите на шар — начнётся метель</p>
+
+    <div class="under-card hidden" id="underCard">
+      <div class="u-head">Предсказание на 2027 год · <span id="uMeta"></span></div>
+      <div class="u-title" id="uTitle"></div>
+      <div class="u-text" id="uText"></div>
+      <div class="u-foot">Ваши предсказания обязательно сбудутся.</div>
+    </div>
   </section>
-</main>
+</div>
+
 <div id="toast"></div>
+
 <script>
 (function(){
 'use strict';
-/* ---------- предсказания ---------- */
-var PRED=[
-["Свой ритм","Год станет спокойнее, когда вы перестанете гнаться за чужим темпом. В 2027-м ваша скорость — самая правильная."],
-["Тихая удача","Хорошее придёт без анонса: маленькая приятность встретит вас там, где вы её совсем не ждёте."],
+
+/* ---------- пожелания: 30, без повторов ---------- */
+var WISHES=[
+["Свой ритм","Год станет спокойнее, когда вы перестанете гнаться за чужим темпом. В 2027-м ваша скорость — идеальная."],
 ["Созвездие друзей","Старая дружба окрепнет, а новая начнётся с простого «привет». В 2027-м вам повезёт с людьми."],
+["Праздник каждый день","Научитесь радоваться без повода — и поводы начнут появляться сами."],
 ["Свежая страница","Начало, которое вы давно откладывали, наконец стартует — и пойдёт легче, чем вы думали."],
-["Храброе сердце","Вы решитесь на то, о чём давно мечтали, и удивитесь, как хорошо это получится."],
-["Золотая середина","Научитесь говорить «нет» без вины — и освободившееся время само найдёт достойное дело."],
-["Дальняя дорога","Путешествие, даже короткое, перевернёт взгляд: впереди место, куда захочется вернуться."],
-["Ясный ум","Сложные решения в 2027-м будут приниматься почти сами — интуиция окажется на вашей стороне."],
-["Умелые руки","Творческая идея из блокнота превратится в настоящий проект, который увидят другие."],
-["Щедрый год","Денежные потоки выровняются: то, что приходило рывками, станет ровнее и предсказуемее."],
-["Крепкая опора","Энергия вернётся: выправится сон, и на привычные дела станет уходить меньше сил."],
-["Звезда дня","Ваше старание заметят: в 2027-м вам перепадёт признание — заслуженное и очень приятное."],
-["Второе дыхание","Дело, заброшенное в прошлом году, оживает — и на этот раз дойдёт до конца."],
-["Тихая гавань","В доме появится уголок, где всегда спокойно: любимое кресло, тёплый плед и ваше личное время."],
-["Счастливый случай","Знакомство в неожиданном месте обернётся чем-то большим, чем просто разговор."],
-["Медленный свет","Отношения станут теплее: больше внимания, меньше спешки — и это заметят все вокруг."],
-["Свежий ветер","Перемена обстановки — новая работа или новый город — пройдёт мягко и обернётся к лучшему."],
-["Ловец моментов","Вы научитесь замечать маленькие радости — и их накопится на целый год хорошего настроения."],
-["Мастерская года","Новый навык в этом году даётся легко: учитесь — и к декабрю будет чем гордиться."],
-["Лёгкий подъём","Утра перестанут быть тяжёлыми: режим выправится, и день будет начинаться с бодрости."],
-["Зелёный свет","Долгожданное «да» придёт по тому самому вопросу, который вы уже почти оставили."],
-["Мостик","Натянутая связь снова станет тёплой: один честный разговор всё расставит по местам."],
-["Полнолуние желаний","Мечта, забытая в столе, напомнит о себе — и в 2027-м у неё появятся шансы."],
-["Крепкий корень","Привычки и место, где вы живёте, станут опорой: обустройте своё — и оно ответит теплом."],
-["Первая ступень","Большая цель начнётся с малого шага, который окажется верным."],
-["Тёплый попутчик","В нужный момент рядом окажется человек, с которым путь будет легче и веселее."],
-["Чистый лист","Старая обида отпустит — и на её месте найдётся место для чего-то нового."],
-["Яркое пятно","Хобби окрасит будни: одна маленькая страсть сделает год заметно живее."],
-["Уверенный шаг","Вы перестанете сомневаться в себе: опыт, накопленный молча, наконец заговорит."],
-["Праздник каждый день","Научитесь радоваться без повода — и поводы начнут появляться сами."]
+["Тихая удача","Удача придёт без шума: в форме письма, звонка или знакомства в самом обычном месте."],
+["Тёплый дом","Дом наполнится теплом: запахом пирогов, смехом и разговорами, которые длятся до полуночи."],
+["Лёгкие дороги","Дела, которые тянулись весь год, разрешатся быстрее, чем вы успеете волноваться."],
+["Крепкое здоровье","Тело скажет спасибо: найдётся время для сна, прогулок и блюд, которые вы любите."],
+["Смелый шаг","Одно решение, на которое не хватало духу, окажется самым простым из всех."],
+["Внезапный подарок","Судьба приготовила сюрприз: он маленький, но попадёт точно в сердце."],
+["Долгая прогулка","Лето 2027-го подарит дорогу, по которой захочется идти без цели и часов."],
+["Сильные плечи","Рядом окажутся люди, на которых можно опереться, — и вы для них будете тем же."],
+["Новый горизонт","Появится мечта, о которой вы забыли, — и у неё останутся все шансы сбыться."],
+["Чистый лист","Старые обиды растают, как снег в апреле. Освободится место для нового."],
+["Удачный час","Однажды в 2027-м всё сложится идеально. Просто не пропустите этот момент."],
+["Яркое утро","Утра станут добрее: кофе вкуснее, а новости — приятнее."],
+["Мороз и солнце","Зима порадует: снег выпадет вовремя, мороз будет в меру, а настроение — праздничное."],
+["Попутный ветер","Планы поплывут легко: весь год ветер будет дуть вам в спину."],
+["Талант найден","Вы откроете в себе умение, о котором не подозревали. Оно очень пригодится."],
+["Мир в семье","Дом станет местом силы: ссоры будут гаснуть быстро, а объятия — длинными."],
+["Спокойный счёт","Деньги перестанут утекать сквозь пальцы: появится запас и спокойствие."],
+["Вдохновение","Идеи будут приходить сами: запишите их — и к осени соберёте что-то великое."],
+["Пять звёзд","Кто-то скажет вам «спасибо» так тепло, что запомнится на весь год."],
+["Ровный сон","Сон наладится: будете засыпать легко и просыпаться раньше будильника."],
+["Знакомый сюжет","Повторится что-то очень хорошее из прошлого — но ещё лучше, чем тогда."],
+["Быстрая гора","Самая сложная задача года окажется проще, чем выглядела издалека."],
+["Полный штиль","Найдётся месяц полного спокойствия: никто не дёргает, всё под контролем."],
+["Счастливый билет","Одна маленькая случайность развернёт большие события в вашу пользу."],
+["Вас услышат","Ваши слова в 2027-м будут весить больше: люди начнут слышать вас с первого раза."],
+["Свет в окне","К концу года вы оглянетесь и поймёте: именно этот год был началом самого хорошего."]
 ];
-var K_ATT='shar2027_att',K_USED='shar2027_used';
-var attempts=3,used=[];
+
+var TOTAL=3;
+var LS_USED='shar2027_used', LS_ATT='shar2027_attempts';
+var used=[], attempts=TOTAL;
 try{
-  var a=parseInt(localStorage.getItem(K_ATT)||'3',10);
-  attempts=isNaN(a)?3:Math.max(0,Math.min(3,a));
-  var u=JSON.parse(localStorage.getItem(K_USED)||'[]');
-  if(Array.isArray(u))used=u.filter(function(x){return Number.isInteger(x)&&x>=0&&x<PRED.length;});
-}catch(e){}
-function save(){try{localStorage.setItem(K_ATT,String(attempts));localStorage.setItem(K_USED,JSON.stringify(used));}catch(e){}}
+  used=JSON.parse(localStorage.getItem(LS_USED)||'[]');
+  if(!Array.isArray(used)) used=[];
+  attempts=parseInt(localStorage.getItem(LS_ATT),10);
+  if(isNaN(attempts)||attempts<0||attempts>TOTAL) attempts=TOTAL;
+}catch(e){ used=[]; attempts=TOTAL; }
 
-var stars=[].slice.call(document.querySelectorAll('.star'));
-var card=document.getElementById('predCard');
-var predMeta=document.getElementById('predMeta'),predTitle=document.getElementById('predTitle'),predText=document.getElementById('predText');
-var btnGo=document.getElementById('btnGo'),btnShare=document.getElementById('btnShare'),btnReset=document.getElementById('btnReset');
-var attLabel=document.getElementById('attLabel');
-var ball=document.getElementById('ball');
-function renderStars(){stars.forEach(function(s,i){s.classList.toggle('off',i>=attempts);});attLabel.textContent='попыток: '+attempts+' из 3';}
-function renderButtons(){btnGo.disabled=attempts<=0;btnReset.hidden=!(attempts<=0);}
-renderStars();renderButtons();
+function saveState(){
+  try{
+    localStorage.setItem(LS_USED,JSON.stringify(used));
+    localStorage.setItem(LS_ATT,String(attempts));
+  }catch(e){}
+}
 
-function givePrediction(){
-  if(used.length>=PRED.length){
-    predMeta.textContent='Предсказания на 2027 год · все 30';
-    predTitle.textContent='Круг завершён';
-    predText.textContent='Все тридцать пожеланий уже разлетелись — и каждое обязательно сбудется. Нажмите «Начать заново», и шар соберёт новый круг.';
-  }else{
-    var pool=[];for(var i=0;i<PRED.length;i++)if(used.indexOf(i)<0)pool.push(i);
-    var j=pool[Math.floor(Math.random()*pool.length)];
-    used.push(j);save();
-    predMeta.textContent='Предсказание на 2027 год · попытка '+(3-attempts)+' из 3';
-    predTitle.textContent=PRED[j][0];predText.textContent=PRED[j][1];
+var el=function(id){return document.getElementById(id);};
+var starsRow=el('starsRow'), attLabel=el('attLabel'), lookBtn=el('lookBtn'),
+    shareBtn=el('shareBtn'), restartLink=el('restartLink'), hint=el('hint'),
+    underCard=el('underCard'), uMeta=el('uMeta'), uTitle=el('uTitle'), uText=el('uText'),
+    glassCard=el('glassCard'), gTitle=el('gTitle'), gText=el('gText'),
+    toast=el('toast'), globeWrap=el('globeWrap');
+
+function renderStars(){
+  var s='';
+  for(var i=0;i<TOTAL;i++){
+    s+='<span class="st'+(i<attempts?'':' off')+'">✦</span>';
   }
-  card.classList.add('show');
+  starsRow.innerHTML=s;
+  attLabel.textContent='попыток: '+attempts+' из '+TOTAL;
+  if(attempts<=0){
+    lookBtn.setAttribute('disabled','');
+    lookBtn.textContent='Попытки кончились';
+    restartLink.classList.remove('hidden');
+    hint.textContent='попытки кончились — пусть загаданное сбудется!';
+  }
 }
-var shakeBusy=false;
-function shake(){
-  if(storm>0.2)return;
-  if(attempts<=0){storm=0.5;flash=0.4;toast('Попыток не осталось — начните новый круг');return;}
-  if(shakeBusy)return;shakeBusy=true;
-  attempts--;save();document.body.setAttribute('data-att',String(attempts));
-  renderStars();renderButtons();
-  storm=1;flash=1;
-  setTimeout(function(){shakeBusy=false;givePrediction();storm=0;},2400);
+
+function pickWish(){
+  var free=[];
+  for(var i=0;i<WISHES.length;i++) if(used.indexOf(i)<0) free.push(i);
+  if(free.length===0) return -1;
+  return free[Math.floor(Math.random()*free.length)];
 }
-btnGo.addEventListener('click',shake);
-ball.addEventListener('click',shake);
-btnReset.addEventListener('click',function(){
-  attempts=3;
-  if(used.length>=PRED.length)used=[];
-  save();document.body.setAttribute('data-att','3');
-  renderStars();renderButtons();card.classList.remove('show');
-  toast('Новый круг начат — шар снова открыт');
-});
-function toast(msg){
-  var t=document.getElementById('toast');t.textContent=msg;t.classList.add('on');
-  clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove('on');},2600);
+
+function showWish(idx){
+  gTitle.textContent=WISHES[idx][0];
+  gText.textContent=WISHES[idx][1];
+  glassCard.classList.add('visible');
+  uMeta.textContent='попытка '+(TOTAL-attempts)+' из '+TOTAL;
+  uTitle.textContent=WISHES[idx][0];
+  uText.textContent=WISHES[idx][1];
+  underCard.classList.remove('hidden');
 }
-btnShare.addEventListener('click',function(){
-  var data={title:'Шар предсказаний 2027',text:'Загляни в шар — он выберет для тебя доброе пожелание на 2027 год',url:location.href};
-  if(navigator.share){navigator.share(data).catch(function(){});}
-  else if(navigator.clipboard&&navigator.clipboard.writeText){
-    navigator.clipboard.writeText(location.href).then(function(){toast('Ссылка скопирована — отправьте её близким');},function(){toast('Скопируйте адрес из строки браузера');});
-  }else toast('Скопируйте адрес из строки браузера');
+
+function showNoMore(){
+  glassCard.classList.remove('visible');
+  uMeta.textContent='';
+  uTitle.textContent='Все 30 пожеланий уже сбылись';
+  uText.textContent='Начните новый круг — шар загадает заново.';
+  underCard.classList.remove('hidden');
+}
+
+var busy=false;
+function shakeGlobe(){
+  if(busy) return;
+  if(attempts<=0){ showNoMore(); return; }
+  var idx=pickWish();
+  if(idx<0){ showNoMore(); return; }
+  attempts--; used.push(idx); saveState(); renderStars();
+  busy=true;
+  glassCard.classList.remove('visible');
+  globeWrap.classList.remove('shaking');
+  void globeWrap.offsetWidth;
+  globeWrap.classList.add('shaking');
+  startBlizzard();
+  setTimeout(function(){ globeWrap.classList.remove('shaking'); },1250);
+  setTimeout(function(){ showWish(idx); busy=false; },2100);
+}
+
+lookBtn.addEventListener('click',shakeGlobe);
+globeWrap.addEventListener('click',shakeGlobe);
+
+restartLink.addEventListener('click',function(ev){
+  ev.preventDefault();
+  used=[]; attempts=TOTAL; saveState(); renderStars();
+  glassCard.classList.remove('visible');
+  underCard.classList.add('hidden');
+  lookBtn.removeAttribute('disabled');
+  lookBtn.textContent='Заглянуть в шар';
+  hint.textContent='нажмите на шар — начнётся метель';
 });
 
-/* ---------- таймер с перекидными карточками ---------- */
-var NY=new Date(2027,0,1,0,0,0);
-var fcd=document.getElementById('fc_d'),fch=document.getElementById('fc_h'),fcm=document.getElementById('fc_m'),fcs=document.getElementById('fc_s');
-var timerNote=document.getElementById('timerNote');
-function pad(n){return (n<10?'0':'')+n}
-function flipTo(c,val){
-  var f=c.querySelector('.f'),b=c.querySelector('.b');
-  if(f.textContent===val)return;
-  if(c.classList.contains('flip')){f.textContent=val;b.textContent=val;return;}
-  b.textContent=val;c.classList.add('flip');
-  setTimeout(function(){
-    c.classList.add('noanim');f.textContent=val;
-    c.classList.remove('flip');void c.offsetWidth;c.classList.remove('noanim');
-  },510);
+shareBtn.addEventListener('click',function(){
+  var data={title:'Шар предсказаний 2027',text:'Загляни в шар — он выберет тебе доброе предсказание на 2027 год!',url:location.href};
+  if(navigator.share){ navigator.share(data).catch(function(){}); }
+  else if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(location.href).then(function(){ showToast('Ссылка скопирована — отправьте близким!'); });
+  }else{ showToast('Скопируйте адрес из строки браузера'); }
+});
+
+var toastTimer=null;
+function showToast(msg){
+  toast.textContent=msg; toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){ toast.classList.remove('show'); },2600);
 }
-var nyOver=false;
+
+/* ---------- таймер до Нового года ---------- */
+var NY=new Date(2027,0,1,0,0,0);
+var units={
+  d:{card:el('cd'),t:el('cdT'),b:el('cdB'),l:el('cdL'),val:''},
+  h:{card:el('ch'),t:el('chT'),b:el('chB'),l:el('chL'),val:''},
+  m:{card:el('cm'),t:el('cmT'),b:el('cmB'),l:el('cmL'),val:''},
+  s:{card:el('cs'),t:el('csT'),b:el('csB'),l:el('csL'),val:''}
+};
+function pad(n){ return (n<10?'0':'')+n; }
+function setUnit(u,val){
+  var U=units[u];
+  if(U.val===val) return;
+  var old=U.val; U.val=val;
+  U.b.textContent=val;
+  if(old===''){ U.t.textContent=val; return; }
+  U.l.textContent=old;
+  U.card.classList.remove('flipping');
+  void U.card.offsetWidth;
+  U.card.classList.add('flipping');
+  setTimeout(function(){ U.t.textContent=val; U.card.classList.remove('flipping'); },280);
+}
 function tick(){
   var diff=NY.getTime()-Date.now();
-  if(diff<=0){diff=0;if(!nyOver){nyOver=true;timerNote.textContent='С Новым 2027 годом!';timerNote.classList.add('bright');}}
-  var d=Math.floor(diff/864e5),h=Math.floor(diff%864e5/36e5),m=Math.floor(diff%36e5/6e4),s=Math.floor(diff%6e4/1e3);
-  flipTo(fcd,pad(d));flipTo(fch,pad(h));flipTo(fcm,pad(m));flipTo(fcs,pad(s));
+  if(diff<=0){
+    el('timer').classList.add('hidden');
+    el('nyMsg').classList.remove('hidden');
+    return;
+  }
+  setUnit('d',pad(Math.floor(diff/86400000)));
+  setUnit('h',pad(Math.floor(diff/3600000)%24));
+  setUnit('m',pad(Math.floor(diff/60000)%60));
+  setUnit('s',pad(Math.floor(diff/1000)%60));
 }
-setInterval(tick,1000);tick();
+tick();
+setInterval(tick,1000);
 
 /* ---------- гирлянды ---------- */
-function garland(id,n,rise){
-  var box=document.getElementById(id),W=window.innerWidth;
-  var cols=['#f2c14e','#e2554d','#57b26a','#5aa2e8','#c07ae8','#ffd97a'];
+function buildGarland(node,n,sag,top){
+  var cols=['#ff5f6d','#ffd166','#7cf29c','#6ec6ff','#f49ff0'];
   for(var i=0;i<n;i++){
-    var x=(i/(n-1))*104-2;
-    var sag=Math.sin((i/(n-1))*Math.PI)*rise;
-    var b=document.createElement('span');b.className='bulb';
-    b.style.left=x+'%';b.style.top=(sag+3)+'px';
-    b.style.background=cols[i%cols.length];
-    b.style.boxShadow='0 0 10px '+cols[i%cols.length];
-    b.style.animationDelay=(Math.random()*2.4).toFixed(2)+'s';
-    b.style.animationDuration=(1.8+Math.random()*1.6).toFixed(2)+'s';
-    box.appendChild(b);
+    var frac=i/(n-1);
+    var b=document.createElement('i');
+    b.className='bulb';
+    b.style.left=(frac*100).toFixed(2)+'%';
+    b.style.top=(top+sag*Math.sin(Math.PI*frac))+'px';
+    b.style.color=cols[(i+node.id.length)%cols.length];
+    b.style.animationDelay=(-(i*0.23))+'s';
+    b.style.animationDuration=(1.5+(i%5)*0.17)+'s';
+    node.appendChild(b);
   }
 }
-garland('g1',Math.max(14,Math.round(window.innerWidth/90)),16);
-garland('g2',Math.max(11,Math.round(window.innerWidth/120)),10);
+buildGarland(el('gar1'),26,8,6);
+buildGarland(el('gar2'),22,14,2);
 
-/* ---------- снегопад на странице ---------- */
-var pc=document.getElementById('psnow'),pcx=pc.getContext('2d'),pfl=[];
-function pcFit(){pc.width=innerWidth;pc.height=innerHeight;}
-pcFit();addEventListener('resize',pcFit);
-for(var i=0;i<70;i++)pfl.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:1+Math.random()*2,v:14+Math.random()*24,ph:Math.random()*6.28});
-var ptPrev=performance.now();
-(function psnowLoop(now){
-  var dt=Math.min(0.05,(now-ptPrev)/1000);ptPrev=now;
-  pcx.clearRect(0,0,pc.width,pc.height);
-  pcx.fillStyle='rgba(255,255,255,.75)';
-  pfl.forEach(function(p){
-    p.y+=p.v*dt;p.x+=Math.sin(now/1000+p.ph)*14*dt;
-    if(p.y>pc.height+4){p.y=-4;p.x=Math.random()*pc.width;}
-    pcx.beginPath();pcx.arc(p.x,p.y,p.r,0,6.283);pcx.fill();
-  });
-  requestAnimationFrame(psnowLoop);
-})(ptPrev);
-
-/* ---------- шар ---------- */
-var cv=ball,ctx=cv.getContext('2d');
-var W=560,H=700,R=250,CX=280,CY=300;
-var dpr=Math.min(2,window.devicePixelRatio||1);
-cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
-var t=0,storm=0,flash=0;
-function gy(x){return CY+R*0.56+16*Math.sin((x-CX)/R*1.6+0.6);}
-var TREE=[[0.42,'l',0.8],[0.72,'r',0.6],[-0.68,'r',0.55],[-0.8,'l',0.5]];
-var ORN=[];
-TREE.forEach(function(tr,i){
-  var arr=[];for(var k=0;k<5;k++)arr.push(Math.random());
-  ORN.push(arr);
-});
+/* ---------- снежинки по странице ---------- */
+var snowCv=el('snowCv'), sctx=snowCv.getContext('2d');
 var flakes=[];
-for(var i=0;i<150;i++){
-  var fx=CX+(Math.random()*2-1)*(R-14),fy=CY+(Math.random()*2-1)*(R-14);
-  if(Math.hypot(fx-CX,fy-CY)>R-10)fy=CY-R*0.5;
-  flakes.push({x:fx,y:fy,vx:(Math.random()-0.5)*8,vy:6+Math.random()*12,tv:10+Math.random()*16,r:1+Math.random()*1.7,ph:Math.random()*6.28,rest:false,restT:0});
-}
-var smoke=[];
-var lastSmoke=0,lastShoot=-20;
-function drawTree(x,y,s,ci){
-  ctx.fillStyle='#5d3a1e';ctx.fillRect(x-3*s,y-8*s,6*s,10*s);
-  var tiers=[[0,-8,30],[0,-26,24],[0,-42,17]];
-  tiers.forEach(function(tr,k){
-    ctx.fillStyle=k%2?'#2f7a44':'#37904f';
-    ctx.beginPath();
-    ctx.moveTo(x,y+tr[1]*s-24*s);
-    ctx.lineTo(x-tr[2]*s,y+tr[1]*s+4*s);
-    ctx.lineTo(x+tr[2]*s,y+tr[1]*s+4*s);
-    ctx.closePath();ctx.fill();
-    ctx.fillStyle='rgba(255,255,255,.85)';
-    ctx.beginPath();
-    ctx.moveTo(x,y+tr[1]*s-24*s);
-    ctx.lineTo(x-tr[2]*s*0.55,y+tr[1]*s-8*s);
-    ctx.lineTo(x+tr[2]*s*0.55,y+tr[1]*s-8*s);
-    ctx.closePath();ctx.fill();
-  });
-  var dec=ORN[ci%ORN.length];
-  for(var k=0;k<5;k++){
-    var ox=x+(dec[k]-0.5)*26*s,oy=y-(10+dec[(k+2)%5]*34)*s;
-    ctx.fillStyle=k%2?'#f2c14e':'#e2554d';
-    ctx.beginPath();ctx.arc(ox,oy,2.4*s,0,6.283);ctx.fill();
-  }
-  ctx.fillStyle='#f2c14e';
-  ctx.beginPath();ctx.moveTo(x,y-70*s);ctx.lineTo(x-4*s,y-62*s);ctx.lineTo(x+4*s,y-62*s);ctx.closePath();ctx.fill();
-}
-function drawScene(){
-  ctx.clearRect(0,0,W,H);
-  /* подставка */
-  var sy=CY+R-4;
-  var g=ctx.createLinearGradient(0,sy,0,sy+92);
-  g.addColorStop(0,'#f6cf6f');g.addColorStop(.5,'#d9a233');g.addColorStop(1,'#a87718');
-  ctx.fillStyle=g;
-  ctx.beginPath();
-  ctx.moveTo(CX-R*0.62,sy+6);
-  ctx.quadraticCurveTo(CX-R*0.72,sy+40,CX-R*0.55,sy+82);
-  ctx.lineTo(CX+R*0.55,sy+82);
-  ctx.quadraticCurveTo(CX+R*0.72,sy+40,CX+R*0.62,sy+6);
-  ctx.closePath();ctx.fill();
-  ctx.fillStyle='rgba(255,255,255,.25)';ctx.fillRect(CX-R*0.62,sy+6,R*1.24,7);
-  ctx.fillStyle='#7a5a10';ctx.font='700 30px "PT Sans",Arial';
-  ctx.textAlign='center';ctx.textBaseline='middle';
-  ctx.fillText('2027',CX,sy+48);
-  /* качание */
-  var ang=Math.sin(t*0.9)*0.028+(storm>0?Math.sin(t*34)*0.05*storm:0);
-  ctx.save();
-  ctx.translate(CX,CY);ctx.rotate(ang);ctx.translate(-CX,-CY);
-  ctx.save();
-  ctx.beginPath();ctx.arc(CX,CY,R,0,6.283);ctx.clip();
-  /* небо */
-  var sg=ctx.createLinearGradient(0,CY-R,0,CY+R);
-  sg.addColorStop(0,'#1b3a72');sg.addColorStop(.6,'#12244e');sg.addColorStop(1,'#0d1b3d');
-  ctx.fillStyle=sg;ctx.fillRect(CX-R,CY-R,R*2,R*2);
-  /* луна */
-  ctx.save();
-  ctx.shadowColor='rgba(247,232,176,.9)';ctx.shadowBlur=26;
-  ctx.fillStyle='#f7e8b0';
-  ctx.beginPath();ctx.arc(CX+R*0.44,CY-R*0.56,19,0,6.283);ctx.fill();
-  ctx.restore();
-  ctx.fillStyle='rgba(27,58,114,.55)';
-  ctx.beginPath();ctx.arc(CX+R*0.44+8,CY-R*0.56-4,15,0,6.283);ctx.fill();
-  /* звёзды */
-  for(var i=0;i<STARS.length;i++){
-    var st=STARS[i];
-    ctx.globalAlpha=0.35+0.5*Math.abs(Math.sin(t*st[3]+st[4]));
-    ctx.fillStyle='#dfe8ff';
-    ctx.beginPath();ctx.arc(CX+st[0]*R,CY+st[1]*R,st[2],0,6.283);ctx.fill();
-  }
-  ctx.globalAlpha=1;
-  /* падающая звезда */
-  if(t-lastShoot>22&&Math.random()<0.02){lastShoot=t;shoot={x:CX-R*0.4,y:CY-R*0.7,vx:190,vy:70,life:1};}
-  if(shoot&&shoot.life>0){
-    ctx.strokeStyle='rgba(255,235,180,'+(0.8*shoot.life)+')';ctx.lineWidth=2;
-    ctx.beginPath();ctx.moveTo(shoot.x,shoot.y);ctx.lineTo(shoot.x-shoot.vx*0.14,shoot.y-shoot.vy*0.14);ctx.stroke();
-  }
-  /* холмы */
-  ctx.fillStyle='#16305e';
-  ctx.beginPath();ctx.moveTo(CX-R,CY+R*0.3);
-  ctx.quadraticCurveTo(CX-R*0.5,CY+R*0.06,CX-R*0.05,CY+R*0.32);
-  ctx.quadraticCurveTo(CX+R*0.4,CY+R*0.5,CX+R,CY+R*0.22);
-  ctx.lineTo(CX+R,CY+R);ctx.lineTo(CX-R,CY+R);ctx.closePath();ctx.fill();
-  /* снег на земле */
-  ctx.fillStyle='#e9eff9';
-  ctx.beginPath();ctx.moveTo(CX-R,gy(CX-R));
-  for(var xx=CX-R;xx<=CX+R;xx+=16)ctx.lineTo(xx,gy(xx));
-  ctx.lineTo(CX+R,CY+R);ctx.lineTo(CX-R,CY+R);ctx.closePath();ctx.fill();
-  /* домики-холмики и деревья дальние */
-  drawTree(CX-R*0.68,gy(CX-R*0.68)+2,0.45,2);
-  drawTree(CX+R*0.74,gy(CX+R*0.74)+2,0.5,3);
-  /* заборчик */
-  ctx.fillStyle='#7a5a34';
-  for(var i=0;i<6;i++){
-    var fxp=CX+R*0.16+i*13;
-    ctx.fillRect(fxp,gy(fxp)-15,4,15);
-  }
-  ctx.fillRect(CX+R*0.14,gy(CX+R*0.24)-11,R*0.24,3);
-  /* избушка */
-  var bx=CX-8,bw=R*0.62,byTop=gy(bx)-92;
-  ctx.fillStyle='#8a5a33';
-  roundRect(bx-bw/2,byTop,bw,92,5);ctx.fill();
-  ctx.strokeStyle='rgba(60,35,12,.55)';ctx.lineWidth=2;
-  for(var ly=byTop+13;ly<gy(bx)-4;ly+=14){
-    ctx.beginPath();ctx.moveTo(bx-bw/2+2,ly);ctx.lineTo(bx+bw/2-2,ly);ctx.stroke();
-  }
-  /* снежная шапка на стенах-углах */
-  /* крыша */
-  ctx.fillStyle='#5a3b22';
-  ctx.beginPath();
-  ctx.moveTo(bx-bw/2-14,byTop+4);
-  ctx.lineTo(bx,byTop-62);
-  ctx.lineTo(bx+bw/2+14,byTop+4);
-  ctx.closePath();ctx.fill();
-  /* снег на крыше */
-  ctx.strokeStyle='#f4f7fd';ctx.lineWidth=9;ctx.lineCap='round';
-  ctx.beginPath();ctx.moveTo(bx-bw/2-10,byTop-1);ctx.lineTo(bx-6,byTop-56);ctx.stroke();
-  ctx.beginPath();ctx.moveTo(bx+6,byTop-56);ctx.lineTo(bx+bw/2+10,byTop-1);ctx.stroke();
-  /* труба */
-  ctx.fillStyle='#7c4a28';ctx.fillRect(bx+bw*0.2,byTop-46,16,30);
-  ctx.fillStyle='#f4f7fd';ctx.fillRect(bx+bw*0.2-2,byTop-50,20,6);
-  /* окна */
-  var wi=0.85+0.15*Math.sin(t*6.3);
-  [[bx-bw*0.26],[bx+bw*0.26]].forEach(function(w,k){
-    var wx=w[0]-12,wy=byTop+26;
-    ctx.save();
-    ctx.shadowColor='rgba(255,205,110,'+(0.7*wi)+')';ctx.shadowBlur=16;
-    ctx.fillStyle='rgba(255,208,112,'+(0.9*wi+0.1)+')';
-    ctx.fillRect(wx,wy,24,22);
-    ctx.restore();
-    ctx.strokeStyle='#f4ead0';ctx.lineWidth=3;ctx.strokeRect(wx,wy,24,22);
-    ctx.strokeStyle='#f4ead0';ctx.lineWidth=2;
-    ctx.beginPath();ctx.moveTo(wx+12,wy);ctx.lineTo(wx+12,wy+22);ctx.moveTo(wx,wy+11);ctx.lineTo(wx+24,wy+11);ctx.stroke();
-  });
-  /* дверь */
-  ctx.fillStyle='#4a2f16';
-  roundRect(bx-14,gy(bx)-32,28,32,4);ctx.fill();
-  ctx.fillStyle='#f2c14e';ctx.beginPath();ctx.arc(bx+7,gy(bx)-16,2.2,0,6.283);ctx.fill();
-  /* снеговик */
-  var smx=CX-R*0.42,smy=gy(smx);
-  ctx.fillStyle='#f6f8fd';
-  ctx.beginPath();ctx.arc(smx,smy-12,11,0,6.283);ctx.fill();
-  ctx.beginPath();ctx.arc(smx,smy-30,8,0,6.283);ctx.fill();
-  ctx.beginPath();ctx.arc(smx,smy-43,6,0,6.283);ctx.fill();
-  ctx.strokeStyle='#4b3620';ctx.lineWidth=2;
-  ctx.beginPath();ctx.moveTo(smx-14,smy-30);ctx.lineTo(smx-8,smy-28);ctx.moveTo(smx+8,smy-28);ctx.lineTo(smx+14,smy-32);ctx.stroke();
-  ctx.fillStyle='#e2554d';
-  ctx.beginPath();ctx.moveTo(smx+1,smy-44);ctx.lineTo(smx+9,smy-42);ctx.lineTo(smx+1,smy-41);ctx.closePath();ctx.fill();
-  ctx.fillStyle='#2b2b40';
-  ctx.fillRect(smx-7,smy-53,14,3);ctx.fillRect(smx-4,smy-61,8,8);
-  ctx.fillStyle='#e2554d';ctx.fillRect(smx-8,smy-36,16,4);
-  /* ёлки передние */
-  drawTree(CX+R*0.52,gy(CX+R*0.52)+2,0.8,0);
-  drawTree(CX-R*0.72,gy(CX-R*0.72)+2,0.7,1);
-  /* дым */
-  smoke.forEach(function(p){
-    ctx.globalAlpha=p.life*0.5;
-    ctx.fillStyle='#cdd6e6';
-    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.283);ctx.fill();
-  });
-  ctx.globalAlpha=1;
-  /* метель: вихревые дуги */
-  if(storm>0.15){
-    ctx.strokeStyle='rgba(255,255,255,'+(0.25*storm)+')';
-    ctx.lineWidth=2;
-    for(var a=0;a<3;a++){
-      var rr=R*(0.3+a*0.18);
-      ctx.beginPath();
-      ctx.arc(CX,CY,rr,t*6+a*2.1,t*6+a*2.1+1.8);
-      ctx.stroke();
+function resizeSnow(){
+  snowCv.width=window.innerWidth;
+  snowCv.height=window.innerHeight;
+  if(flakes.length===0){
+    for(var i=0;i<60;i++){
+      flakes.push({x:Math.random()*window.innerWidth,y:Math.random()*window.innerHeight,
+        r:1+Math.random()*2.4,sp:20+Math.random()*40,ph:Math.random()*6.28});
     }
   }
-  /* снежинки внутри шара */
-  ctx.fillStyle='rgba(255,255,255,.95)';
-  flakes.forEach(function(f){
-    if(f.rest&&f.restT>4)return;
-    ctx.globalAlpha=f.rest?0.8:0.95;
-    ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.283);ctx.fill();
-  });
-  ctx.globalAlpha=1;
-  /* вспышка */
-  if(flash>0.01){
-    var fg=ctx.createRadialGradient(CX,CY,R*0.2,CX,CY,R);
-    fg.addColorStop(0,'rgba(255,222,140,'+(0.5*flash)+')');
-    fg.addColorStop(1,'rgba(255,222,140,0)');
-    ctx.fillStyle=fg;ctx.fillRect(CX-R,CY-R,R*2,R*2);
-  }
-  /* блики стекла */
-  ctx.strokeStyle='rgba(255,255,255,.4)';ctx.lineWidth=5;ctx.lineCap='round';
-  ctx.beginPath();ctx.arc(CX,CY,R-16,-2.5,-1.7);ctx.stroke();
-  ctx.lineWidth=3;
-  ctx.beginPath();ctx.arc(CX,CY,R-16,-1.4,-1.15);ctx.stroke();
-  ctx.fillStyle='rgba(255,255,255,.22)';
-  ctx.beginPath();ctx.ellipse(CX-R*0.45,CY-R*0.15,14,34,0.5,0,6.283);ctx.fill();
-  ctx.restore(); /* clip */
-  /* ободок */
-  ctx.strokeStyle='rgba(242,206,120,.45)';ctx.lineWidth=3;
-  ctx.beginPath();ctx.arc(CX,CY,R,0,6.283);ctx.stroke();
-  ctx.restore(); /* rotate */
 }
-function roundRect(x,y,w,h,r){
-  ctx.beginPath();
-  ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);
-  ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();
-}
-var STARS=[];
-for(var i=0;i<26;i++){
-  var an=Math.random()*6.283,rr=Math.sqrt(Math.random())*0.85;
-  var sx=Math.cos(an)*rr,sy2=Math.sin(an)*rr*0.8-0.15;
-  if(sy2<-0.9)continue;
-  STARS.push([sx,sy2,0.8+Math.random()*1.4,0.7+Math.random()*1.6,Math.random()*6.283]);
-}
-var shoot=null;
-function step(now){
-  var dt=Math.min(0.05,(now-(step.p||now))/1000);step.p=now;
-  t+=dt;
-  if(storm>0)storm=Math.max(0,storm-dt/1.6);
-  if(flash>0)flash=Math.max(0,flash-dt/0.8);
-  /* дым */
-  if(t-lastSmoke>0.55){lastSmoke=t;smoke.push({x:CX+R*0.31+8,y:CY+R*0.56-92-62-46,r:3,vy:-14-Math.random()*8,life:1,ph:Math.random()*6.28});}
-  smoke.forEach(function(p){p.y+=p.vy*dt;p.x+=Math.sin(t*1.4+p.ph)*8*dt;p.r+=4*dt;p.life-=dt*0.45;});
-  smoke=smoke.filter(function(p){return p.life>0;});
-  if(shoot){shoot.x+=shoot.vx*dt;shoot.y+=shoot.vy*dt;shoot.life-=dt*1.4;if(shoot.life<=0)shoot=null;}
-  /* снежинки */
-  flakes.forEach(function(f){
-    if(f.rest){
-      if(storm>0.05){
-        f.rest=false;
-        f.vy=-(90+Math.random()*180);f.vx=(Math.random()-0.5)*160;f.restT=0;
-      }else{
-        f.restT+=dt;
-        if(f.restT>4+f.ph*0.5){
-          f.x=CX+(Math.random()*2-1)*(R-14);f.y=CY-R+8;
-          f.vy=f.tv;f.vx=(Math.random()-0.5)*6;f.rest=false;f.restT=0;
-        }
-        return;
-      }
-    }
-    if(storm>0.05){
-      var dx=f.x-CX,dy=f.y-CY,nx=dx/(R+1),ny=dy/(R+1);
-      f.vx+=(-ny*300+nx*160)*dt*storm+(Math.random()-0.5)*760*dt*storm;
-      f.vy+=(nx*300+ny*160)*dt*storm-320*dt*storm;
-      f.vx*=Math.exp(-dt*1.7);f.vy*=Math.exp(-dt*1.7);
-    }else{
-      f.vy=Math.min(f.vy+26*dt,f.tv);
-      f.vx+=(Math.sin(t*0.7+f.ph)*5-f.vx)*dt*0.6;
-      f.vx*=Math.exp(-dt*0.4);
-    }
-    f.x+=f.vx*dt;f.y+=f.vy*dt;
-    var ddx=f.x-CX,ddy=f.y-CY,dist=Math.hypot(ddx,ddy);
-    if(dist>R-6){var k=(R-6)/dist;f.x=CX+ddx*k;f.y=CY+ddy*k;f.vx*=-0.4;f.vy*=-0.4;}
-    var gyy=gy(f.x);
-    if(f.y>=gyy-2){f.y=gyy-2;f.rest=true;f.restT=0;f.vx=0;f.vy=0;}
-  });
-  drawScene();
-  requestAnimationFrame(step);
-}
-requestAnimationFrame(step);
-})();
+window.addEventListener('resize',resizeSnow);
+resizeSnow();
 
+/* ---------- шар: сцена, метель, снег ---------- */
+var cv=el('globeCv'), g=cv.getContext('2d');
+var W=0,H=0,CX=0,CY=0,R=0;
+var STARS=[],TREES=[],AMBI=[];
+function initScene(){
+  var i;
+  STARS=[];
+  for(i=0;i<38;i++) STARS.push({fx:Math.random()*2-1,fy:Math.random()*0.9-0.95,
+    r:0.6+Math.random()*1.3,ph:Math.random()*6.28,sp:0.6+Math.random()*1.3});
+  TREES=[{fx:-0.86,s:0.30,o:1},{fx:-0.44,s:0.24,o:2},{fx:0.5,s:0.28,o:3},
+         {fx:0.68,s:0.42,o:1},{fx:0.9,s:0.30,o:2}];
+  AMBI=[];
+  for(i=0;i<70;i++) AMBI.push({fx:Math.random(),fy:Math.random(),
+    r:0.7+Math.random()*1.8,sp:0.05+Math.random()*0.09,ph:Math.random()*6.28});
+}
+initScene();
+function resizeGlobe(){
+  var w=Math.min(globeWrap.parentElement.clientWidth||340,440);
+  var h=Math.round(w*1.18);
+  var dpr=Math.min(window.devicePixelRatio||1,2);
+  cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+  cv.style.width=w+'px'; cv.style.height=h+'px';
+  g.setTransform(dpr,0,0,dpr,0,0);
+  W=w;H=h;CX=w/2;CY=w*0.47;R=w*0.435;
+}
+window.addEventListener('resize',resizeGlobe);
+resizeGlobe();
+
+function groundY(){ return CY+R*0.68; }
+
+var TREE_ORN=[['#ffd166','#ff5f6d'],['#7cf29c','#f49ff0'],['#6ec6ff','#ffd166']];
+
+function drawTree(x,baseY,s,oSeed){
+  var hgt=R*0.34*s;
+  g.fillStyle='#5c3a1e';
+  g.fillRect(x-R*0.018*s,baseY-hgt*0.16,R*0.036*s,hgt*0.18);
+  var tiers=[[1,0.55],[0.78,0.8],[0.54,1]];
+  for(var k=0;k<3;k++){
+    var ww=R*0.20*s*tiers[k][0], yy=baseY-hgt*(0.14+tiers[k][1]*0.62);
+    g.fillStyle=k%2?'#2c7a4c':'#256b41';
+    g.beginPath();
+    g.moveTo(x,yy-hgt*0.4);
+    g.lineTo(x-ww,yy);
+    g.lineTo(x+ww,yy);
+    g.closePath(); g.fill();
+    g.fillStyle='rgba(244,248,255,.9)';
+    g.beginPath();
+    g.moveTo(x,yy-hgt*0.4);
+    g.lineTo(x-ww,yy);
+    g.lineTo(x-ww*0.72,yy-hgt*0.02);
+    g.closePath(); g.fill();
+    g.beginPath();
+    g.moveTo(x,yy-hgt*0.4);
+    g.lineTo(x+ww,yy);
+    g.lineTo(x+ww*0.72,yy-hgt*0.02);
+    g.closePath(); g.fill();
+  }
+  var ocol=TREE_ORN[oSeed%TREE_ORN.length];
+  var spots=[[0,0.3],[0.35,0.5],[-0.3,0.55],[0.15,0.72],[-0.18,0.8]];
+  for(var j=0;j<spots.length;j++){
+    g.fillStyle=ocol[j%2];
+    g.beginPath();
+    g.arc(x+spots[j][0]*R*0.16*s,baseY-hgt*spots[j][1],R*0.016*s,0,6.29);
+    g.fill();
+  }
+  g.fillStyle='#ffd166';
+  g.beginPath();
+  g.arc(x,baseY-hgt*1.02,R*0.022*s,0,6.29);
+  g.fill();
+}
+
+function drawHouse(t){
+  var gy=groundY()-R*0.02;
+  var hw=R*0.32, hh=R*0.26;
+  var bx=CX-hw, by=gy-hh;
+  var rows=6, lh=hh/rows;
+  for(var i=0;i<rows;i++){
+    g.fillStyle=(i%2===0)?'#8a5a33':'#7d4e2b';
+    g.fillRect(bx,by+i*lh,hw*2,lh+0.6);
+    g.fillStyle='rgba(45,26,8,.45)';
+    g.fillRect(bx,by+(i+1)*lh-1.4,hw*2,1.4);
+  }
+  g.fillStyle='#6b4223';
+  g.fillRect(bx-R*0.012,by,R*0.012,hh);
+  g.fillRect(bx+hw*2,by,R*0.012,hh);
+  var rh=R*0.24, ov=R*0.07;
+  g.fillStyle='#5d3a20';
+  g.beginPath();
+  g.moveTo(bx-ov,by); g.lineTo(CX,by-rh); g.lineTo(bx+hw*2+ov,by);
+  g.closePath(); g.fill();
+  g.fillStyle='#f4f8ff';
+  g.beginPath();
+  g.moveTo(bx-ov,by-2);
+  g.lineTo(CX,by-rh-3);
+  g.lineTo(bx+hw*2+ov,by-2);
+  g.lineTo(bx+hw*2+ov-R*0.03,by+R*0.025);
+  g.lineTo(CX,by-rh+R*0.05);
+  g.lineTo(bx-ov+R*0.03,by+R*0.025);
+  g.closePath(); g.fill();
+  var cw=R*0.075, chx=CX+hw*0.42, cht=by-rh-R*0.03, chb=by-rh*0.3;
+  g.fillStyle='#7a4a2a';
+  g.fillRect(chx,cht,cw,chb-cht);
+  g.fillStyle='#f4f8ff';
+  g.fillRect(chx-R*0.012,cht-R*0.014,cw+R*0.024,R*0.03);
+  for(var k=0;k<3;k++){
+    var pr=((t*0.22+k*0.33)%1);
+    var sx=chx+cw/2+Math.sin(pr*4+k*2)*R*0.02;
+    var sy=cht-R*0.02-pr*R*0.24;
+    g.globalAlpha=0.42*(1-pr);
+    g.fillStyle='#dfe8f5';
+    g.beginPath();
+    g.arc(sx,sy,(2.5+pr*7)*(R/200),0,6.29);
+    g.fill();
+  }
+  g.globalAlpha=1;
+  var flick=0.82+0.18*Math.abs(Math.sin(t*2.3));
+  var wins=[[-0.17,0.42],[0.05,0.42]];
+  for(var wI=0;wI<2;wI++){
+    var wx=CX+hw*wins[wI][0]*2, wy=by+hh*wins[wI][1];
+    var ww2=R*0.085, wh2=R*0.075;
+    g.save();
+    g.shadowColor='#ffcf6e'; g.shadowBlur=12*flick;
+    g.fillStyle='rgba(255,196,92,'+(0.9*flick)+')';
+    g.fillRect(wx-ww2/2,wy-wh2/2,ww2,wh2);
+    g.restore();
+    g.strokeStyle='#5d3a20';
+    g.lineWidth=Math.max(1,R*0.006);
+    g.strokeRect(wx-ww2/2,wy-wh2/2,ww2,wh2);
+    g.beginPath();
+    g.moveTo(wx,wy-wh2/2); g.lineTo(wx,wy+wh2/2);
+    g.moveTo(wx-ww2/2,wy); g.lineTo(wx+ww2/2,wy);
+    g.stroke();
+    g.fillStyle='#f4f8ff';
+    g.fillRect(wx-ww2/2-1,wy-wh2/2-R*0.012,ww2+2,R*0.012);
+  }
+  var dx=CX-hw*0.62, dw=R*0.075, dh=R*0.12;
+  g.fillStyle='#4a2e18';
+  g.fillRect(dx,gy-dh-2,dw,dh);
+  g.fillStyle='rgba(255,196,92,.55)';
+  g.fillRect(dx+dw*0.72,gy-dh*0.55,dw*0.16,dh*0.28);
+  g.fillStyle='#f4f8ff';
+  g.fillRect(dx-1,gy-dh-2-R*0.012,dw+2,R*0.014);
+}
+
+function drawSnowman(t){
+  var x=CX-R*0.52, y=groundY()-R*0.02;
+  var s=R*0.09;
+  g.fillStyle='#f7faff';
+  g.beginPath(); g.arc(x,y-s*1.05,s*0.55,0,6.29); g.fill();
+  g.beginPath(); g.arc(x,y-s*2.1,s*0.4,0,6.29); g.fill();
+  g.beginPath(); g.arc(x,y-s*3.0,s*0.3,0,6.29); g.fill();
+  g.fillStyle='#37455f';
+  g.beginPath();
+  g.moveTo(x-s*0.22,y-s*3.3); g.lineTo(x+s*0.22,y-s*3.3);
+  g.lineTo(x+s*0.15,y-s*3.75); g.lineTo(x-s*0.15,y-s*3.75);
+  g.closePath(); g.fill();
+  g.fillStyle='#f28c3b';
+  g.beginPath();
+  g.moveTo(x,y-s*2.95); g.lineTo(x+s*0.3,y-s*2.85); g.lineTo(x,y-s*2.8);
+  g.closePath(); g.fill();
+  g.fillStyle='#2b3350';
+  g.beginPath(); g.arc(x-s*0.1,y-s*3.08,s*0.035,0,6.29); g.fill();
+  g.beginPath(); g.arc(x+s*0.1,y-s*3.08,s*0.035,0,6.29); g.fill();
+  g.strokeStyle='#7c5a33';
+  g.lineWidth=Math.max(1,R*0.008);
+  g.beginPath();
+  g.moveTo(x-s*0.5,y-s*2.2); g.lineTo(x-s*0.95,y-s*2.8);
+  g.moveTo(x+s*0.5,y-s*2.2); g.lineTo(x+s*0.95,y-s*2.85);
+  g.stroke();
+  g.fillStyle='#d94f4f';
+  g.fillRect(x-s*0.3,y-s*1.6,s*0.6,s*0.14);
+  g.fillRect(x-s*0.3,y-s*1.48,s*0.6,s*0.14);
+  g.fillStyle='#2b3350';
+  for(var b=0;b<3;b++){
+    g.beginPath(); g.arc(x,y-s*(1.35+b*0.22),s*0.03,0,6.29); g.fill();
+  }
+}
+
+function drawFence(){
+  var gy=groundY();
+  g.fillStyle='#6b4a2a';
+  for(var i=0;i<5;i++){
+    var px=CX+R*(0.36+i*0.06);
+    g.fillRect(px,gy-R*0.075,R*0.014,R*0.09);
+    g.fillStyle='#f4f8ff';
+    g.fillRect(px-1,gy-R*0.078,R*0.02,R*0.014);
+    g.fillStyle='#6b4a2a';
+  }
+  g.fillStyle='#5d3f24';
+  g.fillRect(CX+R*0.355,gy-R*0.05,R*0.27,R*0.008);
+  g.fillRect(CX+R*0.355,gy-R*0.028,R*0.27,R*0.008);
+}
+
+function drawScene(t){
+  var i;
+  var grad=g.createRadialGradient(CX,CY-R*0.35,R*0.1,CX,CY,R*1.05);
+  grad.addColorStop(0,'#2a4a8f');
+  grad.addColorStop(0.55,'#16305e');
+  grad.addColorStop(1,'#0c1c44');
+  g.fillStyle=grad;
+  g.fillRect(CX-R,CY-R,R*2,R*2);
+  for(i=0;i<STARS.length;i++){
+    var st=STARS[i];
+    var al=0.45+0.4*Math.abs(Math.sin(t*st.sp+st.ph));
+    g.globalAlpha=al;
+    g.fillStyle='#dfe8ff';
+    g.beginPath();
+    g.arc(CX+st.fx*R*0.88,CY+st.fy*R,R*0.006*st.r*3,0,6.29);
+    g.fill();
+  }
+  g.globalAlpha=1;
+  var mx=CX+R*0.5,my=CY-R*0.55,mr=R*0.085;
+  g.fillStyle='#ffe9a8';
+  g.beginPath(); g.arc(mx,my,mr,0,6.29); g.fill();
+  g.fillStyle='#16305e';
+  g.beginPath(); g.arc(mx-mr*0.42,my-mr*0.12,mr*0.82,0,6.29); g.fill();
+  var shoot=(t%26);
+  if(shoot<0.7){
+    var pr=shoot/0.7;
+    g.strokeStyle='rgba(255,240,200,'+(0.7*(1-pr))+')';
+    g.lineWidth=1.6;
+    g.beginPath();
+    var sx0=CX-R*0.6+pr*R*0.9, sy0=CY-R*0.85+pr*R*0.3;
+    g.moveTo(sx0,sy0); g.lineTo(sx0-R*0.12,sy0+R*0.05);
+    g.stroke();
+  }
+  g.fillStyle='#132a56';
+  g.beginPath();
+  g.ellipse(CX-R*0.55,CY+R*0.52,R*0.75,R*0.16,0,Math.PI,0);
+  g.fill();
+  g.beginPath();
+  g.ellipse(CX+R*0.6,CY+R*0.56,R*0.7,R*0.14,0,Math.PI,0);
+  g.fill();
+  var sgrad=g.createLinearGradient(CX,CY+R*0.5,CX,CY+R*0.72);
+  sgrad.addColorStop(0,'#ffffff');
+  sgrad.addColorStop(1,'#cfe0f7');
+  g.fillStyle=sgrad;
+  g.beginPath();
+  g.ellipse(CX,groundY()+R*0.1,R*1.02,R*0.22,0,0,6.29);
+  g.fill();
+  for(i=0;i<TREES.length;i++){
+    var tr=TREES[i];
+    drawTree(CX+tr.fx*R*0.92,groundY()-R*0.02,tr.s,tr.o);
+  }
+  drawFence();
+  drawSnowman(t);
+  drawHouse(t);
+  for(i=0;i<AMBI.length;i++){
+    var f=AMBI[i];
+    f.fy+=f.sp*0.016*3;
+    if(f.fy>1) f.fy=0;
+    var ay=(CY-R*0.92)+f.fy*(groundY()-(CY-R*0.92));
+    var ax=CX+(f.fx*2-1)*R*0.86+Math.sin(t*0.8+f.ph)*R*0.035;
+    g.globalAlpha=0.55+0.35*Math.sin(t+f.ph);
+    g.fillStyle='#ffffff';
+    g.beginPath();
+    g.arc(ax,ay,f.r,0,6.29);
+    g.fill();
+  }
+  g.globalAlpha=1;
+}
+
+var burst=null;
+function startBlizzard(){
+  var parts=[],i;
+  var gy=groundY();
+  for(i=0;i<130;i++){
+    parts.push({x:CX+(Math.random()*2-1)*R*0.75,y:gy-Math.random()*R*0.08,
+      vx:(Math.random()*2-1)*R*0.35,vy:-(R*0.5+Math.random()*R*0.55),
+      r:1+Math.random()*2,ph:Math.random()*6.28,a:1});
+  }
+  burst={t0:performance.now()/1000,parts:parts};
+}
+
+function drawBurst(t,dt){
+  if(!burst) return;
+  var age=t-burst.t0, gy=groundY(), i, p;
+  if(age<1.3){
+    for(i=0;i<burst.parts.length;i++){
+      p=burst.parts[i];
+      p.vx+=Math.sin(age*9+p.ph)*R*0.9*dt;
+      p.vx*=0.97;
+      p.vy*=0.965;
+      p.x+=p.vx*dt; p.y+=p.vy*dt;
+    }
+    for(i=0;i<3;i++){
+      g.strokeStyle='rgba(255,255,255,'+(0.14*(1-age/1.3))+')';
+      g.lineWidth=3;
+      g.beginPath();
+      g.arc(CX,CY+R*0.28,R*(0.3+i*0.16),t*4+i*2,t*4+i*2+2.2);
+      g.stroke();
+    }
+    var pg=g.createLinearGradient(CX,gy-R*0.2,CX,gy);
+    pg.addColorStop(0,'rgba(255,255,255,0)');
+    pg.addColorStop(1,'rgba(255,255,255,.3)');
+    g.fillStyle=pg;
+    g.beginPath();
+    g.ellipse(CX,gy-R*0.02,R*0.9,R*0.14,0,0,6.29);
+    g.fill();
+  }else{
+    for(i=0;i<burst.parts.length;i++){
+      p=burst.parts[i];
+      p.vy+=(R*0.16-p.vy)*dt*0.9;
+      p.x+=Math.sin(t*1.6+p.ph)*R*0.06*dt;
+      p.y+=p.vy*dt;
+      if(p.y>=gy){ p.y=gy; p.a=Math.max(0,p.a-dt*0.9); }
+    }
+  }
+  for(i=0;i<burst.parts.length;i++){
+    p=burst.parts[i];
+    if(p.a<=0.01) continue;
+    g.globalAlpha=0.85*p.a;
+    g.fillStyle='#ffffff';
+    g.beginPath();
+    g.arc(p.x,p.y,p.r,0,6.29);
+    g.fill();
+  }
+  g.globalAlpha=1;
+  if(age>9.5) burst=null;
+}
+
+function drawGlobe(t,dt){
+  g.clearRect(0,0,W,H);
+  var offX=0;
+  if(shakeUntil>0){
+    var sa=(t-shakeStart);
+    if(sa<1.15) offX=Math.sin(sa*26)*R*0.05*Math.max(0,1-sa/1.1);
+    else shakeUntil=0;
+  }
+  g.save();
+  g.beginPath();
+  g.arc(CX,CY,R,0,6.29);
+  g.clip();
+  g.save();
+  g.translate(offX,0);
+  drawScene(t);
+  drawBurst(t,dt);
+  g.restore();
+  g.restore();
+  g.strokeStyle='rgba(246,201,100,.85)';
+  g.lineWidth=2.5;
+  g.beginPath();
+  g.arc(CX,CY,R,0,6.29);
+  g.stroke();
+  g.strokeStyle='rgba(255,255,255,.5)';
+  g.lineWidth=R*0.05;
+  g.lineCap='round';
+  g.beginPath();
+  g.arc(CX,CY,R*0.88,Math.PI*1.05,Math.PI*1.35);
+  g.stroke();
+  g.strokeStyle='rgba(255,255,255,.25)';
+  g.lineWidth=R*0.035;
+  g.beginPath();
+  g.arc(CX,CY,R*0.9,Math.PI*0.15,Math.PI*0.3);
+  g.stroke();
+  var py=CY+R*0.93;
+  g.fillStyle='rgba(6,12,30,.5)';
+  g.beginPath();
+  g.ellipse(CX,py+R*0.12,R*0.44,R*0.07,0,0,6.29);
+  g.fill();
+  var pgrad=g.createLinearGradient(CX-R*0.4,py-R*0.04,CX+R*0.4,py+R*0.14);
+  pgrad.addColorStop(0,'#f7d074');
+  pgrad.addColorStop(0.5,'#e5a83c');
+  pgrad.addColorStop(1,'#b97f22');
+  g.fillStyle=pgrad;
+  g.beginPath();
+  g.ellipse(CX,py+R*0.05,R*0.46,R*0.115,0,0,6.29);
+  g.fill();
+  g.fillStyle='rgba(122,86,18,.9)';
+  g.font='700 '+Math.round(R*0.115)+'px "PT Sans",Arial,sans-serif';
+  g.textAlign='center';
+  g.textBaseline='middle';
+  g.fillText('2027',CX,py+R*0.05);
+}
+
+var shakeStart=0,shakeUntil=0;
+var lastT=0;
+function loop(ts){
+  var t=ts/1000;
+  var dt=Math.min(0.05,t-lastT||0.016);
+  lastT=t;
+  drawGlobe(t,dt);
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+/* ---------- встряхивание связывает игру и графику ---------- */
+var _origShake=shakeGlobe;
+shakeGlobe=function(){
+  if(busy) return;
+  if(attempts<=0){ showNoMore(); return; }
+  var idx=pickWish();
+  if(idx<0){ showNoMore(); return; }
+  attempts--; used.push(idx); saveState(); renderStars();
+  busy=true;
+  shakeStart=performance.now()/1000;
+  shakeUntil=shakeStart+1.2;
+  glassCard.classList.remove('visible');
+  globeWrap.classList.remove('shaking');
+  void globeWrap.offsetWidth;
+  globeWrap.classList.add('shaking');
+  startBlizzard();
+  setTimeout(function(){ globeWrap.classList.remove('shaking'); },1250);
+  setTimeout(function(){ showWish(idx); busy=false; },2100);
+};
+
+renderStars();
+})();
 </script>
 </body>
 </html>
